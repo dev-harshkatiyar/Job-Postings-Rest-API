@@ -30,4 +30,26 @@ public class CompanyController {
         cs.createComp(company);
         return new ResponseEntity<>("Company Added", HttpStatus.CREATED);
     }
+     
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deleteCompany(@PathVariable Long id) {
+    	boolean isDeleted=cs.deleteCompanyById(id);
+    	if(isDeleted) {
+    		return new ResponseEntity<>("Company Successfully Deleted",HttpStatus.OK);
+    	}else {
+    		return new ResponseEntity<>("Company Not Found",HttpStatus.NOT_FOUND);
+    	}
+    }
+    
+    @GetMapping("/{id}")
+    public ResponseEntity<Company> getCompany(@PathVariable Long id)
+    {
+    	Company company=cs.getCompanyById(id);
+    	if(company!=null)
+    	{
+    		return new ResponseEntity<>(company,HttpStatus.OK);
+    	}else {
+    		return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+    	}
+    }
 }

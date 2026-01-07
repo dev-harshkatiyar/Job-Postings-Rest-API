@@ -6,5 +6,7 @@ public interface CompanyService {
     public List<Company> getAllComp();
     boolean updateCompany(Company Company,Long id);
     void createComp(Company company);
+    boolean deleteCompanyById(Long id);
+    Company getCompanyById(Long id);
 
 }

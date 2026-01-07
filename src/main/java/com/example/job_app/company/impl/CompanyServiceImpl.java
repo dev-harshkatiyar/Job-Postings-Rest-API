@@ -42,4 +42,22 @@ public class CompanyServiceImpl implements CompanyService {
     public void createComp(Company company) {
         cr.save(company);
     }
+
+	@Override
+	public boolean deleteCompanyById(Long id) {
+		if(cr.existsById(id)) {
+				cr.deleteById(id);
+				return true;
+		}
+		else
+		{
+		return false;
+		}
+	}
+
+	@Override
+	public Company getCompanyById(Long id) {
+		
+		return cr.findById(id).orElse(null);
+	}
 }

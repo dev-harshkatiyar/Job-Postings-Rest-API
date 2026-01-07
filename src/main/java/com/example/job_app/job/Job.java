@@ -14,7 +14,7 @@ public class Job {
     private String minSal;
     private String maxSal;
     private String Loc;
-
+    
     public Company getCompany() {
         return company;
     }
